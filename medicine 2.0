@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediKnowledge 🩺 – आपकी दवा जानकारी का भरोसेमंद स्रोत</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --primary: #0c7b6e;
+            --primary-dark: #09635a;
+            --primary-light: #e0f5f2;
+            --secondary: #1a365d;
+            --accent: #f59e0b;
+            --accent-light: #fef3c7;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --warning: #d97706;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-nav: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --text-light: #94a3b8;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-full: 50px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Inter', sans-serif;
+            --font-heading: 'Nunito', sans-serif;
+            --header-h: 72px;
+        }
+
+        .dark-mode {
+            --primary: #14b8a6;
+            --primary-dark: #0d9488;
+            --primary-light: #0f2d2a;
+            --secondary: #94a3b8;
+            --accent: #fbbf24;
+            --accent-light: #1c1917;
+            --danger: #f87171;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-nav: #1e293b;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-light: #64748b;
+            --border: #334155;
+            --shadow: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background var(--transition), color var(--transition);
+            padding-top: var(--header-h);
+        }
+        a { text-decoration:none; color:inherit; }
+        ul { list-style:none; }
+        img { max-width:100%; display:block; }
+        button { cursor:pointer; font-family:inherit; border:none; background:none; }
+        input, textarea { font-family:inherit; outline:none; }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width:6px; }
+        ::-webkit-scrollbar-track { background:var(--bg); }
+        ::-webkit-scrollbar-thumb { background:var(--primary); border-radius:10px; }
+
+        /* ===== HEADER / NAV ===== */
+        .header {
+            position: fixed;
+            top:0; left:0; right:0;
+            height: var(--header-h);
+            background: var(--bg-nav);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: background var(--transition), border var(--transition);
+            box-shadow: var(--shadow);
+        }
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        .logo i { font-size: 1.8rem; }
+        .logo span { color: var(--text); }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-links a {
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        .nav-links a i { font-size: 0.85rem; }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .icon-btn {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+            font-size: 1.1rem;
+            position: relative;
+        }
+        .icon-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        .badge {
+            position: absolute;
+            top: 2px; right: 2px;
+            width: 8px; height: 8px;
+            background: var(--danger);
+            border-radius: 50%;
+        }
+        .lang-toggle {
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--primary-light);
+            color: var(--primary);
+            transition: all var(--transition);
+        }
+        .lang-toggle:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .auth-btn {
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all var(--transition);
+        }
+        .auth-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 4px;
+        }
+        .hamburger span {
+            width: 24px; height: 2.5px;
+            background: var(--text);
+            border-radius: 4px;
+            transition: all var(--transition);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            padding: 80px 24px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.05) 0%, transparent 60%);
+            animation: heroGlow 15s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-30px, -20px) rotate(5deg); }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        .hero h1 .highlight {
+            background: var(--accent);
+            color: #1e293b;
+            padding: 0 12px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-search {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0;
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            background: #fff;
+        }
+        .hero-search input {
+            flex: 1;
+            padding: 16px 24px;
+            border: none;
+            font-size: 1rem;
+            color: #1e293b;
+            background: #fff;
+        }
+        .hero-search input::placeholder { color: #94a3b8; }
+        .hero-search button {
+            padding: 16px 32px;
+            background: var(--accent);
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hero-search button:hover {
+            background: #d97706;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat .num {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 900;
+        }
+        .hero-stat .label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* ===== SECTION COMMON ===== */
+        .section {
+            padding: 60px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .section-sub {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        .section-header p {
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        /* ===== FEATURES GRID ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+        .feature-card .icon {
+            width: 56px; height: 56px;
+            border-radius: var(--radius);
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+        .feature-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .feature-card .hi-text {
+            display: none;
+            margin-top: 6px;
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+        .feature-card.show-hi .hi-text { display: block; }
+
+        /* ===== MEDICINE DATABASE TABLE ===== */
+        .db-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .db-controls .search-box {
+            display: flex;
+            gap: 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: var(--bg-card);
+            flex: 1;
+            max-width: 400px;
+        }
+        .db-controls .search-box input {
+            flex: 1;
+            padding: 10px 16px;
+            border: none;
+            background: transparent;
+            color: var(--text);
+        }
+        .db-controls .search-box button {
+            padding: 10px 16px;
+            color: var(--primary);
+        }
+        .db-controls .filter-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .db-controls .filter-btns button {
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            transition: all var(--transition);
+        }
+        .db-controls .filter-btns button.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .medicine-table-wrap {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+        }
+        .medicine-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+        .medicine-table th {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 14px 16px;
+            text-align: left;
+            white-space: nowrap;
+        }
+        .medicine-table td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        .medicine-table tr:hover td {
+            background: var(--primary-light);
+        }
+        .medicine-table .fav-btn {
+            color: var(--text-light);
+            transition: all var(--transition);
+            font-size: 1.1rem;
+        }
+        .medicine-table .fav-btn.active {
+            color: var(--danger);
+        }
+        .medicine-table .tag {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .tag.prescription { background: #fee2e2; color: #dc2626; }
+        .tag.otc { background: #dcfce7; color: #16a34a; }
+
+        /* ===== DISEASE CARDS ===== */
+        .disease-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .disease-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all var(--transition);
+        }
+        .disease-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        .disease-card .card-img {
+            height: 160px;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary);
+        }
+        .disease-card .card-body {
+            padding: 20px;
+        }
+        .disease-card .card-body h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .disease-card .card-body .synonyms {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        .disease-card .card-body p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+        .disease-card .card-body .severity {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .severity.mild { background: #dcfce7; color: #16a34a; }
+        .severity.moderate { background: #fef3c7; color: #d97706; }
+        .severity.severe { background: #fee2e2; color: #dc2626; }
+
+        /* ===== SIDE EFFECTS & DOSAGE ===== */
+        .info-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: all var(--transition);
+        }
+        .info-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .info-card .card-icon {
+            width: 48px; height: 48px;
+            border-radius: var(--radius);
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+        .info-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .info-card ul {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .info-card ul li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .info-card ul li i {
+            color: var(--primary);
+            margin-top: 3px;
+            font-size: 0.85rem;
+        }
+        .info-card ul li .severity-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+        .severity-dot.common { background: var(--danger); }
+        .severity-dot.uncommon { background: var(--warning); }
+        .severity-dot.rare { background: var(--text-light); }
+
+        /* ===== DRUG INTERACTIONS ===== */
+        .interact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        .interact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all var(--transition);
+        }
+        .interact-card:hover {
+            border-color: var(--warning);
+            box-shadow: var(--shadow-lg);
+        }
+        .interact-card .drug-icon {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: var(--accent-light);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .interact-card .drug-icon.major { background: #fee2e2; color: #dc2626; }
+        .interact-card .drug-icon.moderate { background: #fef3c7; color: #d97706; }
+        .interact-card .drug-icon.minor { background: #dcfce7; color: #16a34a; }
+        .interact-card .drug-info h4 { font-size: 0.95rem; font-weight: 600; }
+        .interact-card .drug-info p { font-size: 0.8rem; color: var(--text-secondary); }
+        .interact-card .severity-tag {
+            margin-left: auto;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .severity-tag.major { background: #fee2e2; color: #dc2626; }
+        .severity-tag.moderate { background: #fef3c7; color: #d97706; }
+        .severity-tag.minor { background: #dcfce7; color: #16a34a; }
+
+        /* ===== DOSAGE INFORMATION ===== */
+        .dosage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        .dosage-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            transition: all var(--transition);
+        }
+        .dosage-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        .dosage-card .dosage-icon {
+            width: 64px; height: 64px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin: 0 auto 12px;
+        }
+        .dosage-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+        .dosage-card .dose { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+        .dosage-card .freq { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; }
+
+        /* ===== AI CHAT ===== */
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .chat-header {
+            padding: 16px 20px;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .chat-header i { font-size: 1.5rem; }
+        .chat-header h3 { font-size: 1rem; font-weight: 600; }
+        .chat-header span { font-size: 0.8rem; opacity: 0.85; }
+        .chat-messages {
+            height: 350px;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .chat-message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            animation: msgIn 0.3s ease;
+        }
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chat-message.bot {
+            background: var(--primary-light);
+            color: var(--text);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        .chat-message.user {
+            background: var(--primary);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-input {
+            display: flex;
+            gap: 12px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-full);
+            background: var(--bg);
+            color: var(--text);
+        }
+        .chat-input button {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all var(--transition);
+        }
+        .chat-input button:hover { background: var(--primary-dark); }
+        .chat-quick {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0 20px 16px;
+        }
+        .chat-quick button {
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            transition: all var(--transition);
+        }
+        .chat-quick button:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* ===== LOGIN / SIGNUP MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top:0; left:0; right:0; bottom:0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 32px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+        .modal .close-modal {
+            position: absolute;
+            top: 16px; right: 16px;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            transition: all var(--transition);
+        }
+        .modal .close-modal:hover { background: var(--bg); }
+        .modal h2 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .modal .modal-sub {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            color: var(--text);
+            transition: border var(--transition);
+        }
+        .form-group input:focus {
+            border-color: var(--primary);
+        }
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .form-actions button {
+            flex: 1;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all var(--transition);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        .btn-outline:hover { background: var(--bg); }
+        .form-footer {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .form-footer a {
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ===== FAVORITES PAGE ===== */
+        .fav-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .fav-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all var(--transition);
+        }
+        .fav-item:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .fav-item .fav-icon {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: #fee2e2;
+            color: #dc2626;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .fav-item .fav-info h4 { font-size: 1rem; font-weight: 600; }
+        .fav-item .fav-info p { font-size: 0.8rem; color: var(--text-secondary); }
+        .fav-item .remove-fav {
+            margin-left: auto;
+            color: var(--danger);
+            font-size: 1.1rem;
+            transition: all var(--transition);
+        }
+        .fav-item .remove-fav:hover { transform: scale(1.2); }
+
+        /* ===== CONTACT PAGE ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .contact-item .ci-icon {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .contact-item h4 { font-size: 0.95rem; font-weight: 600; }
+        .contact-item p { font-size: 0.85rem; color: var(--text-secondary); }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+        .contact-form textarea { height: 120px; resize: vertical; }
+        .contact-form button {
+            padding: 14px 32px;
+            border-radius: var(--radius-sm);
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all var(--transition);
+        }
+        .contact-form button:hover { background: var(--primary-dark); }
+
+        /* ===== ADMIN PANEL ===== */
+        .admin-section {
+            display: none;
+        }
+        .admin-section.open { display: block; }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .admin-header h2 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+        .admin-header .admin-badge {
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            background: var(--accent-light);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        .admin-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+        .admin-form h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .admin-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .admin-form .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+        .admin-form .form-group {
+            margin-bottom: 12px;
+        }
+        .admin-form .form-group label {
+            font-size: 0.8rem;
+        }
+        .admin-form .form-group input,
+        .admin-form .form-group select,
+        .admin-form .form-group textarea {
+            padding: 10px 14px;
+            font-size: 0.9rem;
+        }
+        .admin-form .form-group textarea {
+            height: 80px;
+            resize: vertical;
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 40px 24px 20px;
+            margin-top: 60px;
+        }
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 32px;
+        }
+        .footer-brand .logo { margin-bottom: 12px; }
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+        .footer h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .footer ul li {
+            margin-bottom: 8px;
+        }
+        .footer ul li a {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            transition: all var(--transition);
+        }
+        .footer ul li a:hover { color: var(--primary); }
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 32px auto 0;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        /* ===== SECTION VISIBILITY ===== */
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+            .info-two-col { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            :root { --header-h: 64px; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: var(--header-h);
+                left: 0; right: 0;
+                background: var(--bg-nav);
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+            }
+            .hero h1 { font-size: 2rem; }
+            .hero-stats { flex-wrap: wrap; gap: 20px; }
+            .hero-stat .num { font-size: 1.6rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .disease-grid { grid-template-columns: 1fr; }
+            .db-controls { flex-direction: column; align-items: stretch; }
+            .db-controls .search-box { max-width: 100%; }
+            .admin-form .form-row,
+            .admin-form .form-row-3 { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr; }
+            .section { padding: 40px 16px; }
+            .modal { padding: 24px; }
+            .chat-message { max-width: 90%; }
+        }
+        @media (max-width: 480px) {
+            .hero { padding: 60px 16px 40px; }
+            .hero h1 { font-size: 1.6rem; }
+            .hero-search { flex-direction: column; border-radius: var(--radius-sm); }
+            .hero-search input { text-align: center; }
+            .hero-search button { justify-content: center; }
+            .nav-right .auth-btn { padding: 6px 14px; font-size: 0.75rem; }
+            .lang-toggle { padding: 4px 10px; font-size: 0.7rem; }
+            .section-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fas fa-prescription-bottle"></i>
+                <span>Medi</span>Knowledge
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#" class="active" data-page="home"><i class="fas fa-home"></i> <span class="nav-en">Home</span><span class="nav-hi" style="display:none;">होम</span></a>
+                <a href="#" data-page="search"><i class="fas fa-search"></i> <span class="nav-en">Search</span><span class="nav-hi" style="display:none;">खोजें</span></a>
+                <a href="#" data-page="medicines"><i class="fas fa-pills"></i> <span class="nav-en">Medicines</span><span class="nav-hi" style="display:none;">दवाइयाँ</span></a>
+                <a href="#" data-page="diseases"><i class="fas fa-disease"></i> <span class="nav-en">Diseases</span><span class="nav-hi" style="display:none;">रोग</span></a>
+                <a href="#" data-page="chat"><i class="fas fa-robot"></i> <span class="nav-en">AI Chat</span><span class="nav-hi" style="display:none;">AI चैट</span></a>
+                <a href="#" data-page="contact"><i class="fas fa-envelope"></i> <span class="nav-en">Contact</span><span class="nav-hi" style="display:none;">संपर्क</span></a>
+            </nav>
+            <div class="nav-right">
+                <button class="icon-btn" onclick="toggleDarkMode()" title="Dark Mode">
+                    <i class="fas fa-moon" id="darkIcon"></i>
+                </button>
+                <button class="icon-btn" onclick="showFavorites()" title="Favorites">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="favBadge" style="display:none;"></span>
+                </button>
+                <button class="lang-toggle" id="langToggle" onclick="toggleLang()">हिंदी</button>
+                <button class="auth-btn" onclick="openModal('login')"><i class="fas fa-user"></i> <span class="nav-en">Login</span><span class="nav-hi" style="display:none;">लॉगिन</span></button>
+                <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h2 id="modalTitle">Welcome Back</h2>
+            <p class="modal-sub" id="modalSub">Login to your MediKnowledge account</p>
+            <div id="loginForm">
+                <div class="form-group">
+                    <label id="emailLabel">Email</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label id="passLabel">Password</label>
+                    <input type="password" id="loginPass" placeholder="••••••••">
+                </div>
+                <div class="form-actions">
+                    <button class="btn-primary" onclick="handleLogin()"><span class="nav-en">Login</span><span class="nav-hi" style="display:none;">लॉगिन</span></button>
+                </div>
+                <div class="form-footer">
+                    <span class="nav-en">Don't have an account?</span><span class="nav-hi" style="display:none;">खाता नहीं है?</span>
+                    <a onclick="switchAuth('signup')"><span class="nav-en">Sign Up</span><span class="nav-hi" style="display:none;">साइन अप</span></a>
+                </div>
+            </div>
+            <div id="signupForm" style="display:none;">
+                <div class="form-group">
+                    <label><span class="nav-en">Full Name</span><span class="nav-hi" style="display:none;">पूरा नाम</span></label>
+                    <input type="text" id="signupName" placeholder="Dr. Sharma">
+                </div>
+                <div class="form-group">
+                    <label><span class="nav-en">Email</span><span class="nav-hi" style="display:none;">ईमेल</span></label>
+                    <input type="email" id="signupEmail" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label><span class="nav-en">Password</span><span class="nav-hi" style="display:none;">पासवर्ड</span></label>
+                    <input type="password" id="signupPass" placeholder="••••••••">
+                </div>
+                <div class="form-actions">
+                    <button class="btn-primary" onclick="handleSignup()"><span class="nav-en">Create Account</span><span class="nav-hi" style="display:none;">खाता बनाएं</span></button>
+                </div>
+                <div class="form-footer">
+                    <span class="nav-en">Already have an account?</span><span class="nav-hi" style="display:none;">पहले से खाता है?</span>
+                    <a onclick="switchAuth('login')"><span class="nav-en">Login</span><span class="nav-hi" style="display:none;">लॉगिन</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PAGE SECTIONS ===== -->
+    <main>
+
+        <!-- ===== HOME ===== -->
+        <section class="page-section active" id="page-home">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>
+                        <span class="nav-en">Your Complete</span>
+                        <span class="nav-hi" style="display:none;">आपकी संपूर्ण</span>
+                        <span class="highlight"><span class="nav-en">Medicine</span><span class="nav-hi" style="display:none;">दवा</span></span>
+                        <br>
+                        <span class="nav-en">Knowledge Hub</span>
+                        <span class="nav-hi" style="display:none;">जानकारी का केंद्र</span>
+                    </h1>
+                    <p class="nav-en">AI-powered database of 10,000+ medicines, diseases, side effects, dosages & drug interactions. Your trusted health companion.</p>
+                    <p class="nav-hi" style="display:none;">10,000+ दवाइयों, रोगों, दुष्प्रभावों, खुराक और दवा अंतःक्रियाओं का AI-संचालित डेटाबेस। आपका विश्वसनीय स्वास्थ्य साथी।</p>
+                    <div class="hero-search">
+                        <input type="text" id="heroSearchInput" placeholder="Search medicine, disease or symptom...">
+                        <button onclick="triggerSearch()"><i class="fas fa-search"></i> <span class="nav-en">Search</span><span class="nav-hi" style="display:none;">खोजें</span></button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat"><div class="num">10,000+</div><div class="label nav-en">Medicines</div><div class="label nav-hi" style="display:none;">दवाइयाँ</div></div>
+                        <div class="hero-stat"><div class="num">2,500+</div><div class="label nav-en">Diseases</div><div class="label nav-hi" style="display:none;">रोग</div></div>
+                        <div class="hero-stat"><div class="num">50,000+</div><div class="label nav-en">Side Effects</div><div class="label nav-hi" style="display:none;">दुष्प्रभाव</div></div>
+                        <div class="hero-stat"><div class="num">98%</div><div class="label nav-en">Accuracy</div><div class="label nav-hi" style="display:none;">सटीकता</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="nav-en">🌟 What We Offer</h2>
+                    <h2 class="nav-hi" style="display:none;">🌟 हम क्या प्रदान करते हैं</h2>
+                    <p class="nav-en">Everything you need to know about medicines at one place</p>
+                    <p class="nav-hi" style="display:none;">दवाइयों के बारे में सब कुछ एक ही जगह पर</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="showPage('search')">
+                        <div class="icon"><i class="fas fa-robot"></i></div>
+                        <h3 class="nav-en">🤖 AI Medicine Search</h3>
+                        <h3 class="nav-hi" style="display:none;">🤖 AI दवा खोज</h3>
+                        <p class="nav-en">Smart AI-powered search to find any medicine instantly with detailed information.</p>
+                        <p class="nav-hi" style="display:none;">किसी भी दवा को तुरंत ढूंढने के लिए स्मार्ट AI-संचालित खोज।</p>
+                        <div class="hi-text">🔍 किसी भी दवा का नाम लिखें और तुरंत जानकारी पाएं</div>
+                    </div>
+                    <div class="feature-card" onclick="showPage('medicines')">
+                        <div class="icon"><i class="fas fa-pills"></i></div>
+                        <h3 class="nav-en">💊 Medicine Database</h3>
+                        <h3 class="nav-hi" style="display:none;">💊 दवा डेटाबेस</h3>
+                        <p class="nav-en">Comprehensive database with 10,000+ medicines including generic & brand names.</p>
+                        <p class="nav-hi" style="display:none;">10,000+ दवाइयों का व्यापक डेटाबेस जेनेरिक और ब्रांड नामों सहित।</p>
+                        <div class="hi-text">💊 जेनेरिक और ब्रांड नामों के साथ पूरी दवा सूची</div>
+                    </div>
+                    <div class="feature-card" onclick="showPage('diseases')">
+                        <div class="icon"><i class="fas fa-disease"></i></div>
+                        <h3 class="nav-en">🩺 Disease Information</h3>
+                        <h3 class="nav-hi" style="display:none;">🩺 रोग जानकारी</h3>
+                        <p class="nav-en">Detailed info on 2,500+ diseases with symptoms, causes, and treatments.</p>
+                        <p class="nav-hi" style="display:none;">2,500+ रोगों की विस्तृत जानकारी लक्षण, कारण और उपचार सहित।</p>
+                        <div class="hi-text">🩺 लक्षण, कारण और इलाज के बारे में पूरी जानकारी</div>
+                    </div>
+                    <div class="feature-card" onclick="showPage('sideeffects')">
+                        <div class="icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <h3 class="nav-en">⚠️ Side Effects</h3>
+                        <h3 class="nav-hi" style="display:none;">⚠️ दुष्प्रभाव</h3>
+                        <p class="nav-en">Know about common, uncommon & rare side effects of every medicine.</p>
+                        <p class="nav-hi" style="display:none;">हर दवा के सामान्य, असामान्य और दुर्लभ दुष्प्रभावों के बारे में जानें।</p>
+                        <div class="hi-text">⚠️ हर दवा के दुष्प्रभावों की पूरी सूची</div>
+                    </div>
+                    <div class="feature-card" onclick="showPage('dosage')">
+                        <div class="icon"><i class="fas fa-syringe"></i></div>
+                        <h3 class="nav-en">💉 Dosage Information</h3>
+                        <h3 class="nav-hi" style="display:none;">💉 खुराक जानकारी</h3>
+                        <p class="nav-en">Recommended dosages for adults, children & special conditions.</p>
+                        <p class="nav-hi" style="display:none;">वयस्कों, बच्चों और विशेष स्थितियों के लिए अनुशंसित खुराक।</p>
+                        <div class="hi-text">💉 सही खुराक और समय की पूरी जानकारी</div>
+                    </div>
+                    <div class="feature-card" onclick="showPage('interactions')">
+                        <div class="icon"><i class="fas fa-ban"></i></div>
+                        <h3 class="nav-en">🚫 Drug Interactions</h3>
+                        <h3 class="nav-hi" style="display:none;">🚫 दवा अंतःक्रिया</h3>
+                        <p class="nav-en">Check major, moderate & minor interactions between medicines.</p>
+                        <p class="nav-hi" style="display:none;">दवाइयों के बीच गंभीर, मध्यम और हल्की अंतःक्रियाओं की जांच करें।</p>
+                        <div class="hi-text">🚫 कौन सी दवाएं एक साथ नहीं लेनी चाहिए</div>
+                    </div>
+                    <div class="feature-card" onclick="showPage('chat')">
+                        <div class="icon"><i class="fas fa-comments"></i></div>
+                        <h3 class="nav-en">🤖 AI Chat Assistant</h3>
+                        <h3 class="nav-hi" style="display:none;">🤖 AI चैट सहायक</h3>
+                        <p class="nav-en">Ask any health-related question to our intelligent AI assistant.</p>
+                        <p class="nav-hi" style="display:none;">हमारे बुद्धिमान AI सहायक से कोई भी स्वास्थ्य प्रश्न पूछें।</p>
+                        <div class="hi-text">🤖 अपनी भाषा में पूछें कोई भी सवाल</div>
+                    </div>
+                    <div class="feature-card" onclick="openModal('login')">
+                        <div class="icon"><i class="fas fa-user-md"></i></div>
+                        <h3 class="nav-en">👤 Login / Signup</h3>
+                        <h3 class="nav-hi" style="display:none;">👤 लॉगिन / साइन अप</h3>
+                        <p class="nav-en">Create your account to save favorites and access premium features.</p>
+                        <p class="nav-hi" style="display:none;">पसंदीदा सहेजने और प्रीमियम सुविधाओं के लिए खाता बनाएं।</p>
+                        <div class="hi-text">👤 अपना खाता बनाएं और सभी सुविधाएं पाएं</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SEARCH PAGE ===== -->
+        <section class="page-section" id="page-search">
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="nav-en">🔍 AI Medicine Search</h2>
+                    <h2 class="nav-hi" style="display:none;">🔍 AI दवा खोज</h2>
+                    <p class="nav-en">Search any medicine, disease, or symptom with AI-powered results</p>
+                    <p class="nav-hi" style="display:none;">AI-संचालित परिणामों से किसी भी दवा, रोग या लक्षण को खोजें</p>
+                </div>
+                <div style="max-width:700px; margin:0 auto 32px;">
+                    <div class="hero-search" style="box-shadow:var(--shadow);">
+                        <input type="text" id="searchInput" placeholder="Search medicine, disease or symptom..." style="color:var(--text); background:var(--bg-card);">
+                        <button onclick="performSearch()"><i class="fas fa-search"></i> <span class="nav-en">Search</span><span class="nav-hi" style="display:none;">खोजें</span></button>
+                    </div>
+                </div>
+                <div id="searchResults">
+                    <div style="text-align:center; color:var(--text-secondary); padding:40px;">
+                        <i class="fas fa-search" style="font-size:3rem; opacity:0.3; margin-bottom:16px; display:block;"></i>
+                        <p class="nav-en">Type your query above and press Search to find results</p>
+                        <p class="nav-hi" style="display:none;">परिणाम देखने के लिए ऊपर अपनी क्वेरी टाइप करें और सर्च दबाएं</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MEDICINES PAGE ===== -->
+        <section class="page-section" id="page-medicines">
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="nav-en">💊 Medicine Database</h2>
+                    <h2 class="nav-hi" style="display:none;">💊 दवा डेटाबेस</h2>
+                    <p class="nav-en">Browse our comprehensive medicine database</p>
+                    <p class="nav-hi" style="display:none;">हमारे व्यापक दवा डेटाबेस को ब्राउज़ करें</p>
+                </div>
+                <div class="db-controls">
+                    <div class="search-box">
+                        <input type="text" id="medicineSearch" placeholder="Search medicines..." oninput="filterMedicines()">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="filter-btns">
+                        <button class="active" onclick="filterMedicines('all')" data-filter="all"><span class="nav-en">All</span><span class="nav-hi" style="display:none;">सभी</span></button>
+                        <button onclick="filterMedicines('prescription')" data-filter="prescription"><span class="nav-en">Prescription</span><span class="nav-hi" style="display:none;">प्रिस्क्रिप्शन</span></button>
+                        <button onclick="filterMedicines('otc')" data-filter="otc"><span class="nav-en">OTC</span><span class="nav-hi" style="display:none;">ओटीसी</span></button>
+                        <button onclick="filterMedicines('favorite')" data-filter="favorite"><i class="fas fa-heart"></i> <span class="nav-en">Favorites</span><span class="nav-hi" style="display:none;">पसंदीदा</span></button>
+                    </div>
+                </div>
+                <div class="medicine-table-wrap">
+                    <table class="medicine-table">
+                        <thead>
+                            <tr>
+                                <th><span class="nav-en">Medicine</span><span class="nav-hi" style="display:none;">दवा</span></th>
+                                <th><span class="nav-en">Generic Name</span><span class="nav-hi" style="display:none;">जेनेरिक नाम</span></th>
+                                <th><span class="nav-en">Category</span><span class="nav-hi" style="display:none;">श्रेणी</span></th>
+                                <th><span class="nav-en">Type</span><span class="nav-hi" style="display:none;">प्रकार</span></th>
+                                <th><span class="nav-en">Dosage</span><span class="nav-hi" style="display:none;">खुराक</span></th>
+                                <th><span class="nav-en">Actions</span><span class="nav-hi" style="display:none;">कार्रवाई</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="medicineTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DISEASES PAGE ===== -->
+        <section class="page-section" id="page-diseases">
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="nav-en">🩺 Disease Information</h2>
+                    <h2 class="nav-hi" style="display:none;">🩺 रोग जानकारी</h2>
+                    <p class="nav-en">Complete information about diseases, symptoms, causes & treatments</p>
+                    <p class="nav-hi" style="display:none;">रोगों, लक्षणों, कारणों और उपचारों के बारे में पूरी जानकारी</p>
+                </div>
+                <div class="disease-grid" id="diseaseGrid"></div>
+            </div>
+        </section>
+
+        <!-- ===== SIDE EFFECTS PAGE ===== -->
+        <section class="page-section" id="page-sideeffects">
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="nav-en">⚠️ Side Effects Information</h2>
+                    <h2 class="nav-hi" style="display:none;">⚠️ दुष्प्रभाव जानकारी</h2>
+                    <p class="nav-en">Know about common, uncommon, and rare side effects of medicines</p>
+                    <p class="nav-hi" style="display:none;">दवाइयों के सामान्य, असामान्य और दुर्लभ दुष्प्रभावों के बारे में जानें</p>
+                </div>
+                <div class="info-two-col">
+                    <div class="info-card">
+                        <div class="card-icon"><i class="fas fa-exclamation-circle"></i></div>
+                        <h3 class="nav-en">Common Side Effects</h3>
+                        <h3 class="nav-hi" style="display:none;">सामान्य दुष्प्रभाव</h3>
+                        <ul id="commonSideEffects"></ul>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <h3 class="nav-en">Serious Side Effects</h3>
+                        <h3 class="nav-hi" style="display:none;">गंभीर दुष्प्रभाव</h3>
+                        <ul id="seriousSideEffects"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DOSAGE PAGE ===== -->
+        <section class="page-section" id="page-dosage">
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="nav-en">💉 Dosage Information</h2>
+                    <h2 class="nav-hi" style="display:none;">💉 खुराक जानकारी</h2>
+                    <p class="nav-en">Recommended dosages for different medicines and conditions</p>
+                    <p class="nav-hi" style="display:none;">विभिन्न दवाओं और स्थितियों के लिए अनुशंसित खुराक</p>
+                </div>
+                <div class="dosage-grid" id="dosageGrid"></div>
+            </div>
+        </section>
+
+        <!-- ===== INTERACTIONS PAGE ===== -->
+        <section class="page-section" id="page-interactions">
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="nav-en">🚫 Drug Interactions</h2>
+                    <h2 class="nav-hi" style="display:none;">🚫 दवा अंतः
